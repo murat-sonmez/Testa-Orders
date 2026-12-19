@@ -1,0 +1,100 @@
+{
+  "catalogVersion": 1,
+  "application": "testa-demo-orders",
+  "requirements": [
+    {
+      "code": "FR-01",
+      "title": "Ürün kataloğu"
+    },
+    {
+      "code": "FR-02",
+      "title": "Sipariş oluşturma ve stok kontrolü"
+    },
+    {
+      "code": "FR-03",
+      "title": "Sipariş durum geçişleri ve iptal"
+    }
+  ],
+  "tests": [
+    {
+      "automationKey": "DEMO-CAT-001",
+      "requirementCode": "FR-01",
+      "title": "Ürün listesi beklenen ürün alanlarını içerir",
+      "type": "API",
+      "testClass": "dev.testa.demo.product.ProductCatalogApiTest",
+      "testMethod": "productListContainsExpectedFields"
+    },
+    {
+      "automationKey": "DEMO-CAT-002",
+      "requirementCode": "FR-01",
+      "title": "Var olmayan ürün kimliği 404 döndürür",
+      "type": "API",
+      "testClass": "dev.testa.demo.product.ProductCatalogApiTest",
+      "testMethod": "unknownProductReturns404"
+    },
+    {
+      "automationKey": "DEMO-ORD-001",
+      "requirementCode": "FR-02",
+      "title": "Geçerli ürün ve miktarla sipariş oluşturulur; toplam tutar doğru hesaplanır",
+      "type": "API",
+      "testClass": "dev.testa.demo.order.OrderCreationApiTest",
+      "testMethod": "createsOrderWithCorrectTotal"
+    },
+    {
+      "automationKey": "DEMO-ORD-002",
+      "requirementCode": "FR-02",
+      "title": "Miktar sıfır veya negatifse istek reddedilir",
+      "type": "API",
+      "testClass": "dev.testa.demo.order.OrderCreationApiTest",
+      "testMethod": "rejectsZeroOrNegativeQuantity"
+    },
+    {
+      "automationKey": "DEMO-ORD-003",
+      "requirementCode": "FR-02",
+      "title": "Stok yetersizse istek reddedilir ve sipariş oluşturulmaz",
+      "type": "API",
+      "testClass": "dev.testa.demo.order.OrderCreationApiTest",
+      "testMethod": "rejectsWhenStockIsInsufficient"
+    },
+    {
+      "automationKey": "DEMO-ORD-004",
+      "requirementCode": "FR-02",
+      "title": "Sipariş oluşturulduktan sonra ürün stoğu sipariş miktarı kadar azalır",
+      "type": "API",
+      "testClass": "dev.testa.demo.order.OrderCreationApiTest",
+      "testMethod": "decreasesStockByOrderedQuantity"
+    },
+    {
+      "automationKey": "DEMO-LIFE-001",
+      "requirementCode": "FR-03",
+      "title": "Bekleyen sipariş başarıyla ödenir ve durumu PAID olur",
+      "type": "API",
+      "testClass": "dev.testa.demo.order.OrderLifecycleApiTest",
+      "testMethod": "pendingOrderCanBePaid"
+    },
+    {
+      "automationKey": "DEMO-LIFE-002",
+      "requirementCode": "FR-03",
+      "title": "Ödenmiş sipariş gönderilebilir ve durumu SHIPPED olur",
+      "type": "API",
+      "testClass": "dev.testa.demo.order.OrderLifecycleApiTest",
+      "testMethod": "paidOrderCanBeShipped"
+    },
+    {
+      "automationKey": "DEMO-LIFE-003",
+      "requirementCode": "FR-03",
+      "title": "Ödenmemiş sipariş gönderilmek istenirse işlem reddedilir ve durumu değişmez",
+      "type": "API",
+      "testClass": "dev.testa.demo.order.OrderLifecycleApiTest",
+      "testMethod": "unpaidOrderCannotBeShipped"
+    },
+    {
+      "automationKey": "DEMO-LIFE-004",
+      "requirementCode": "FR-03",
+      "title": "Bekleyen sipariş iptal edilir; durum CANCELLED olur ve stok geri yüklenir",
+      "type": "API",
+      "testClass": "dev.testa.demo.order.OrderLifecycleApiTest",
+      "testMethod": "pendingOrderCancelRestoresStock"
+    }
+  ]
+}

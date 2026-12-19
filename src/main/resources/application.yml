@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: testa-demo-orders
+  datasource:
+    url: jdbc:h2:mem:demo-orders;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+
+server:
+  port: 8080
+
+demo:
+  reset-endpoint:
+    enabled: false
